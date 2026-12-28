@@ -1,29 +1,22 @@
-# Book #2 Phase 1 Deliverable: Meridian Python Lab Kit & CyberOps Bench
-**Author:** Ahmad Husnain  
-**Companion To:** *The Practical Cybersecurity Playbook Series* (Book #1 & Book #2)
+# CyberOps Bench & Meridian Python Lab Kit
 
-## Folder Contents
-1. `lab_kit/setup_meridian_lab.py` — 1-command local lab generator (Python 3.10+ stdlib only, zero `pip` packages). Creates 33 deterministic lab files across Chapters 1–12 + Master Capstone.
-2. `lab_kit/meridian_mock_server.py` — Localhost-only (`127.0.0.1`) mock SSH, HTTP Staging (Soft-404 + JWT API), and Diagnostic Banner servers for Chapters 4 & 5.
-3. `cyberops_bench_web/` — 100% offline, privacy-first 8-tool Web App (ready to open directly in any browser OR host free on GitHub Pages / Cloudflare Pages).
-4. `cyberops_bench_extension/` — Ready-to-load Chrome Extension (Manifest V3, zero permissions, zero external network calls).
+**100% Offline, Privacy-First Security & CTF Workbench** — Official companion toolkit for *The Practical Cybersecurity Playbook Series* by **Ahmad Husnain**.
 
-## Quick Start (3 Steps)
-### 1. Generate Your Local Python Lab
+- **Launch Live Web App:** https://ahmadch-sec.github.io/cyberops-bench/
+- **Privacy Guarantee:** Runs entirely in client-side browser memory. Zero uploads, zero tracking, zero external CDNs.
+
+## Included Tools (CyberOps Bench)
+1. **JWT Inspector & Auditor** — Base64url decode + `alg: none` and missing `exp` checks
+2. **PowerShell `-ec` & Multi-Decoder** — UTF-16LE Base64, standard Base64, single-byte XOR, Hex, URL
+3. **IOC Extractor & Defanger** — Extract IPv4s, URLs, emails, and hashes into defanged SOC Markdown
+4. **Offline Binary Magic-Byte & Hex Inspector** — Drag-and-drop SHA-256, header damage checks, and trailing ZIP offset scan
+5. **Entropy, Hash ID, `chmod` & CIDR Calculator** — Shannon entropy (bits/char), hash detection, Linux modes, IPv4 subnets
+6. **Log Burst Triage** — SSH brute-force ranking and HTTP 403/404 burst checks
+7. **AWS IAM Policy Linter** — Wildcards, escalation actions, S3 ARN checks, and `aws:SecureTransport` verification
+8. **Field Notes & CTF Flag Verifier** — Structured `notes.md` generator and offline SHA-256 flag checker
+
+## Local Python Lab Quick Start
+Requires Python 3.10+ (standard library only, zero `pip` installs):
+
 ```bash
-cd lab_kit
 python3 setup_meridian_lab.py
-```
-Optional (for Chapters 4 & 5 live localhost tests):
-```bash
-python3 meridian_mock_server.py
-```
-
-### 2. Test CyberOps Bench Locally or Host Free ($0) on GitHub Pages
-- **Local Test:** Double-click `cyberops_bench_web/index.html` in Chrome, Edge, or Firefox (works 100% offline including SHA-256 binary inspection and CTF Flag Verification!).
-- **Free GitHub Pages Hosting:** Create a public repo named `cyberops-bench`, upload the files from `cyberops_bench_web/`, go to **Settings → Pages → Deploy from branch (`main` / `root`)**. Your live URL will be `https://<your-username>.github.io/cyberops-bench/`.
-
-### 3. Load as a Chrome Extension (Manifest V3)
-1. Open Chrome and navigate to `chrome://extensions`.
-2. Enable **Developer mode** (top-right).
-3. Click **Load unpacked** and select the `cyberops_bench_extension` folder.
