@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "CyberOps Bench \u2014 Offline Security & CTF Workbench",
+  "short_name": "CyberOps Bench",
+  "version": "1.0.0",
+  "description": "100% offline, zero-tracking cybersecurity & CTF workbench: JWT auditor, PowerShell decoder, IOC defanger, hex carver, IAM linter & flag verifier.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Open CyberOps Bench (Offline)",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": []
+}
