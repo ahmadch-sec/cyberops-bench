@@ -20,3 +20,21 @@ Requires Python 3.10+ (standard library only, zero `pip` installs):
 
 ```bash
 python3 setup_meridian_lab.py
+
+## Install as Offline Chrome Extension (Free, Zero Permissions)
+
+1. Click the green **Code** button above and select **Download ZIP**, then extract the folder on your computer.
+2. Open Google Chrome and go to `chrome://extensions`.
+3. Turn ON **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the extracted `cyberops-bench-main` folder.
+5. Pin **CyberOps Bench** to your Chrome toolbar and click the icon anytime to launch all 8 tools offline.
+
+## Book 2 Companion Python Modules & Unit Tests
+
+Run all 28 automated unit tests and the Master Capstone correlator directly from the repository root (Python 3.10+, standard library only):
+
+```bash
+python3 -m unittest discover -p "test_ch*.py" -v
+python3 setup_meridian_lab.py
+python3 meridian_sec.py --lab meridian_py_lab
+```
