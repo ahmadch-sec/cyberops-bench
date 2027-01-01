@@ -3,191 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberOps Bench — Offline Security &amp; CTF Toolkit by Ahmad Husnain</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+  <meta name="description" content="100% offline, zero-telemetry SOC, Incident Response &amp; CTF security workbench for The Practical Cybersecurity Playbook Series (Books 1-3) by Ahmad Husnain.">
+  <meta name="theme-color" content="#062C30">
+  <title>CyberOps Bench v3.0 — Offline SOC &amp; CTF Workbench by Ahmad Husnain</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="icon48.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#mainWorkspace">Skip to main workspace</a>
+
 <div class="app-shell">
   <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">
-          <svg width="22" height="24" viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
-            <path d="M60,12 L102,30 L102,68 C102,94 84,112 60,122 C36,112 18,94 18,68 L18,30 Z" fill="#0B5D63" stroke="#19C4A7" stroke-width="6"/>
-            <path d="M47,62 L47,51 C47,44 53,38 60,38 C67,38 73,44 73,51 L73,62" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-            <rect x="41" y="60" width="38" height="31" rx="5" fill="#FFFFFF"/>
-            <circle cx="60" cy="73" r="4.5" fill="#062C30"/>
-          </svg>
+  <aside class="sidebar" id="sidebar" aria-label="Workbench Navigation">
+    <div class="sidebar-top">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 10 L102 26 V58 C102 84 84 102 60 112 C36 102 18 84 18 58 V26 Z" fill="#041F22" stroke="#19C4A7" stroke-width="6" stroke-linejoin="round"/>
+              <circle cx="60" cy="58" r="24" fill="none" stroke="#0F9D85" stroke-width="2.5" stroke-opacity="0.65"/>
+              <polyline points="34,58 46,58 52,43 60,73 68,49 74,58 86,58" fill="none" stroke="#22D3B5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">CyberOps Bench</div>
+            <div class="brand-sub">Trilogy SOC &amp; CTF Suite</div>
+          </div>
         </div>
-        <div>
-          <div class="brand-title">CyberOps Bench</div>
-          <div class="brand-sub">Meridian Lab Companion</div>
-        </div>
+        <button type="button" class="btn btn-secondary mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="navList">Menu</button>
       </div>
 
-      <div class="privacy-pill">100% Offline &bull; Zero Data Leaves Browser</div>
+      <div class="privacy-pill" id="offlineStatus" role="status">100% Offline &bull; Strict CSP &bull; Zero Egress</div>
 
-      <ul class="nav-list" id="navList">
-        <li><button class="nav-btn active" data-tab="jwt"><span class="nav-num">01</span> JWT Inspector &amp; Auditor</button></li>
-        <li><button class="nav-btn" data-tab="decode"><span class="nav-num">02</span> PowerShell &amp; Multi-Decoder</button></li>
-        <li><button class="nav-btn" data-tab="ioc"><span class="nav-num">03</span> IOC Extractor &amp; Defanger</button></li>
-        <li><button class="nav-btn" data-tab="binary"><span class="nav-num">04</span> Binary Magic-Byte &amp; Hex</button></li>
-        <li><button class="nav-btn" data-tab="entropy"><span class="nav-num">05</span> Entropy, Hash, chmod &amp; CIDR</button></li>
-        <li><button class="nav-btn" data-tab="logs"><span class="nav-num">06</span> Log Burst Triage</button></li>
-        <li><button class="nav-btn" data-tab="iam"><span class="nav-num">07</span> AWS IAM Policy Linter</button></li>
-        <li><button class="nav-btn" data-tab="flags"><span class="nav-num">08</span> Notes &amp; CTF Flag Verifier</button></li>
+      <ul class="nav-list" id="navList" role="tablist" aria-label="Security Tools">
+        <li role="presentation"><button type="button" class="nav-btn active" role="tab" id="nav-jwt" aria-selected="true" aria-controls="tab-jwt" data-tab="jwt"><span class="nav-num">01</span> JWT Inspector &amp; Auditor</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-decode" aria-selected="false" aria-controls="tab-decode" data-tab="decode"><span class="nav-num">02</span> PowerShell, auditd &amp; Decoders</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-ioc" aria-selected="false" aria-controls="tab-ioc" data-tab="ioc"><span class="nav-num">03</span> IOC Extractor &amp; Defanger</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-binary" aria-selected="false" aria-controls="tab-binary" data-tab="binary"><span class="nav-num">04</span> Binary Magic, Entropy &amp; Hex</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-entropy" aria-selected="false" aria-controls="tab-entropy" data-tab="entropy"><span class="nav-num">05</span> Entropy, Hash, chmod &amp; CIDR</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-logs" aria-selected="false" aria-controls="tab-logs" data-tab="logs"><span class="nav-num">06</span> Log Burst &amp; JSONL Triage</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-iam" aria-selected="false" aria-controls="tab-iam" data-tab="iam"><span class="nav-num">07</span> AWS IAM Policy Linter</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-flags" aria-selected="false" aria-controls="tab-flags" data-tab="flags"><span class="nav-num">08</span> Reports &amp; 24-Flag Verifier</button></li>
+        <li role="presentation"><button type="button" class="nav-btn" role="tab" id="nav-soc" aria-selected="false" aria-controls="tab-soc" data-tab="soc"><span class="nav-num">09</span> SOC Bitmask, CV &amp; AI X-Ray</button></li>
       </ul>
     </div>
 
     <div class="books-card">
-      <h4>Official Field Manuals</h4>
+      <h4>The Practical Cybersecurity Trilogy</h4>
       <div class="book-item">
-        <strong>Book 1: Practical Cybersecurity &amp; CTF Playbook</strong>
-        <span>Linux, Recon, Web, SOC Forensics &amp; AI Defense</span>
+        <strong>Book 1: Cybersecurity &amp; CTF Playbook</strong>
+        <span>Linux, Recon, Web, SOC Logs &amp; Cloud IAM</span>
       </div>
       <div class="book-item">
-        <strong>Book 2: Practical Python for Cybersecurity</strong>
-        <span>Scanners, AST SAST, Sigma Engine &amp; Guardrails</span>
+        <strong>Book 2: Python for Cybersecurity</strong>
+        <span>13 Zero-Dependency Security Tools (meridian-sec)</span>
       </div>
-      <div style="margin-top:8px; font-size:11px; color:var(--text-muted);">
-        Built by <strong style="color:var(--text);">Ahmad Husnain</strong> &bull; v1.0
+      <div class="book-item">
+        <strong>Book 3: SOC Analyst &amp; IR Playbook</strong>
+        <span>KQL/SPL/Sigma, AD, Sysmon, auditd, Cloud BEC &amp; AI</span>
+      </div>
+      <div class="author-foot">
+        Built by <strong>Ahmad Husnain</strong> &bull; v3.0.0 &bull; <span class="kbd-hint">Alt+1–9</span>
       </div>
     </div>
   </aside>
 
   <!-- MAIN WORKSPACE -->
-  <main class="main">
+  <main class="main" id="mainWorkspace">
     <div class="topbar">
       <div>
         <h1 id="pageTitle">01. JWT Inspector &amp; Security Auditor</h1>
-        <p id="pageDesc">Decode Base64url JWT headers and payloads offline and spot alg:none, missing exp, or secret leaks.</p>
+        <p id="pageDesc">Decode Base64url JWT headers and payloads offline; detect alg:none, JWE tokens, jku/kid injection, expiry drift, and nested secret leaks.</p>
       </div>
-      <button class="btn btn-secondary" id="themeToggle">Switch to Light Theme</button>
+      <div class="topbar-actions">
+        <span class="shortcut-badge" title="Press Ctrl+Enter inside any input to run the active tool">Ctrl+Enter to Run</span>
+        <button type="button" class="btn btn-secondary" id="themeToggle" aria-pressed="false">Light Theme</button>
+      </div>
     </div>
 
-    <!-- TAB 1: JWT -->
-    <section class="panel active" id="tab-jwt">
+    <!-- TAB 01: JWT INSPECTOR -->
+    <section class="panel active" id="tab-jwt" role="tabpanel" aria-labelledby="nav-jwt">
       <div class="card">
-        <label class="field-label" for="jwtInput">Paste JWT Token</label>
-        <textarea id="jwtInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+        <label class="field-label" for="jwtInput">Paste JWT / JWS Token (Optional Bearer Prefix Supported)</label>
+        <textarea id="jwtInput" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
         <div class="btn-row">
-          <button class="btn" id="btnJwtAnalyze">Analyze JWT</button>
-          <button class="btn btn-secondary" id="btnJwtSample">Load Insecure Sample</button>
-          <button class="btn btn-secondary" id="btnJwtClear">Clear</button>
+          <button type="button" class="btn" id="btnJwtAnalyze">Analyze JWT</button>
+          <button type="button" class="btn btn-secondary" id="btnJwtSample">Sample: alg:none Leak</button>
+          <button type="button" class="btn btn-secondary" id="btnJwtSampleKid">Sample: kid Traversal + Expired</button>
+          <button type="button" class="btn btn-secondary" id="btnJwtCopy">Copy Decoded JSON</button>
+          <button type="button" class="btn btn-secondary" id="btnJwtClear">Clear</button>
         </div>
       </div>
-      <div id="jwtFindings"></div>
+      <div id="jwtFindings" aria-live="polite"></div>
       <div class="grid-2">
         <div class="card"><h2>Decoded Header</h2><pre class="out" id="jwtHeader">{}</pre></div>
         <div class="card"><h2>Decoded Payload</h2><pre class="out" id="jwtPayload">{}</pre></div>
       </div>
     </section>
 
-    <!-- TAB 2: POWERSHELL & MULTI-DECODER -->
-    <section class="panel" id="tab-decode">
+    <!-- TAB 02: POWERSHELL, AUDITD & MULTI-DECODER -->
+    <section class="panel" id="tab-decode" role="tabpanel" aria-labelledby="nav-decode">
       <div class="card">
         <div class="grid-2">
           <div>
-            <label class="field-label" for="decMode">Operation Mode</label>
+            <label class="field-label" for="decMode">Transform Mode</label>
             <select id="decMode">
-              <option value="ps_dec">Decode PowerShell -ec (Base64 UTF-16LE -&gt; UTF-8)</option>
+              <option value="ps_dec">Decode PowerShell -ec / -Enc (Auto-Extract UTF-16LE Base64)</option>
               <option value="ps_enc">Encode PowerShell -ec (UTF-8 -&gt; Base64 UTF-16LE)</option>
-              <option value="b64_dec">Decode Standard Base64 (UTF-8)</option>
+              <option value="b64_dec">Decode Base64 / Base64url (UTF-8, Auto-Pad)</option>
               <option value="b64_enc">Encode Standard Base64 (UTF-8)</option>
-              <option value="xor_b64">Decode Base64 + Single-Byte XOR (Ch. 9 Lab)</option>
-              <option value="hex_dec">Decode Hex -&gt; Text</option>
+              <option value="xor_b64">Decode Base64 + Single-Byte XOR (Book 2 Ch. 9)</option>
+              <option value="xor_brute">Brute-Force Single-Byte XOR on Base64 (0x00–0xFF Top Hits)</option>
+              <option value="auditd_hex">Decode Linux auditd Hex PROCTITLE (Book 3 Ch. 6 NUL Argv)</option>
+              <option value="unicode_xray">Stealth Unicode Tag Block &amp; BiDi X-Ray (Book 3 Ch. 10)</option>
+              <option value="hex_dec">Decode Hex -&gt; UTF-8 Text (Strict Validation)</option>
+              <option value="hex_enc">Encode UTF-8 Text -&gt; Hex</option>
               <option value="url_dec">Decode URL-Encoded String</option>
+              <option value="url_enc">Encode URL Component</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="xorKey">XOR Key (Hex, e.g. 5A for Ch. 9)</label>
-            <input type="text" id="xorKey" value="5A">
+            <label class="field-label" for="xorKey">XOR Key (Hex 00–FF, e.g. 5A)</label>
+            <input type="text" id="xorKey" value="5A" spellcheck="false" maxlength="4">
           </div>
         </div>
-        <div style="margin-top:12px;">
+        <div class="mt-12">
           <label class="field-label" for="decInput">Input Payload</label>
-          <textarea id="decInput" placeholder="Paste Base64, UTF-16LE -ec string, Hex, or URL payload..."></textarea>
+          <textarea id="decInput" spellcheck="false" placeholder="Paste full PowerShell -Enc command, Base64, auditd hex PROCTITLE, Unicode stealth text, or URL payload..."></textarea>
         </div>
         <div class="btn-row">
-          <button class="btn" id="btnDecodeRun">Run Transform</button>
-          <button class="btn btn-secondary" id="btnDecodeSample">Load Ch. 8 PowerShell Sample</button>
-          <button class="btn btn-secondary" id="btnDecodeCopy">Copy Output</button>
+          <button type="button" class="btn" id="btnDecodeRun">Run Transform</button>
+          <button type="button" class="btn btn-secondary" id="btnDecodeSample">Sample: PowerShell -Enc</button>
+          <button type="button" class="btn btn-secondary" id="btnDecodeSampleAuditd">Sample: auditd PROCTITLE</button>
+          <button type="button" class="btn btn-secondary" id="btnDecodeSampleTag">Sample: Stealth Unicode</button>
+          <button type="button" class="btn btn-secondary" id="btnDecodeSwap">Output &rarr; Input</button>
+          <button type="button" class="btn btn-secondary" id="btnDecodeCopy">Copy Output</button>
         </div>
       </div>
+      <div id="decAlerts" aria-live="polite"></div>
       <div class="card">
-        <h2>Decoded / Encoded Output</h2>
+        <h2>Transformed Output</h2>
         <pre class="out" id="decOutput"></pre>
       </div>
     </section>
 
-    <!-- TAB 3: IOC EXTRACTOR & DEFANGER -->
-    <section class="panel" id="tab-ioc">
+    <!-- TAB 03: IOC EXTRACTOR & DEFANGER -->
+    <section class="panel" id="tab-ioc" role="tabpanel" aria-labelledby="nav-ioc">
       <div class="card">
-        <label class="field-label" for="iocInput">Paste Raw Logs, .eml Headers, or Incident Notes</label>
-        <textarea id="iocInput" placeholder="Received: from unknown ([10.10.20.99]) ... http://10.10.20.99:8443/up ..."></textarea>
+        <div class="grid-2 mb-10">
+          <div>
+            <label class="field-label" for="iocAction">Direction</label>
+            <select id="iocAction">
+              <option value="defang">Extract &amp; Defang (Safe for SOC Tickets &amp; Reports)</option>
+              <option value="refang">Refang &amp; Normalize (hxxps[:]// &amp; [.] -&gt; Active Form)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="iocFormat">Export Format</label>
+            <select id="iocFormat">
+              <option value="markdown">SOC Markdown Table (Pipe-Escaped)</option>
+              <option value="kql">SIEM Filter Snippet (KQL + SPL)</option>
+              <option value="json">Structured JSON Array</option>
+              <option value="plain">Plain One-Per-Line List</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-label" for="iocInput">Paste Raw Logs, .eml Headers, SIEM Alerts, or Incident Notes</label>
+        <textarea id="iocInput" spellcheck="false" placeholder="Received: from unknown ([198.51.100.44]) ... https://cdn-sync.example/cfg ... CVE-2027-99999 ..."></textarea>
         <div class="btn-row">
-          <button class="btn" id="btnIocExtract">Extract &amp; Defang IOCs</button>
-          <button class="btn btn-secondary" id="btnIocSample">Load Phishing Sample</button>
-          <button class="btn btn-secondary" id="btnIocCopy">Copy Markdown Table</button>
+          <button type="button" class="btn" id="btnIocExtract">Run IOC Engine</button>
+          <button type="button" class="btn btn-secondary" id="btnIocSample">Sample: Book 2 Phishing</button>
+          <button type="button" class="btn btn-secondary" id="btnIocSampleSoc">Sample: Book 3 SOC Multi-IOC</button>
+          <button type="button" class="btn btn-secondary" id="btnIocCopy">Copy Output</button>
+          <button type="button" class="btn btn-secondary" id="btnIocClear">Clear</button>
         </div>
       </div>
+      <div id="iocStats" aria-live="polite"></div>
       <div class="card">
-        <h2>Defanged SOC Markdown Table</h2>
+        <h2>Extracted Indicators</h2>
         <pre class="out" id="iocOutput"></pre>
       </div>
     </section>
 
-    <!-- TAB 4: OFFLINE BINARY MAGIC-BYTE & HEX -->
-    <section class="panel" id="tab-binary">
+    <!-- TAB 04: OFFLINE BINARY MAGIC-BYTE, ENTROPY & HEX -->
+    <section class="panel" id="tab-binary" role="tabpanel" aria-labelledby="nav-binary">
       <div class="card">
-        <div class="dropzone" id="binDropzone">
-          <strong>Drop Any File Here (e.g., evidence_01.dat) or Click to Browse</strong>
-          <span>Processed 100% in browser RAM — never uploaded to any server</span>
-          <input type="file" id="binFileInput" style="display:none;">
+        <div class="dropzone" id="binDropzone" role="button" tabindex="0" aria-label="Drop any file here or press Enter to browse locally">
+          <strong>Drop Any File Here (e.g., evidence_01.dat) or Click / Press Enter to Browse</strong>
+          <span>Processed 100% in browser RAM (50 MB safety cap) &mdash; zero bytes ever uploaded</span>
+          <input type="file" id="binFileInput" class="sr-only">
         </div>
-        <div id="binAlerts"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btnBinDemo">Load Built-In Demo: Corrupted PNG + Appended ZIP</button>
+          <label class="inline-select-label" for="binHexLimit">Hex Dump Bytes:</label>
+          <select id="binHexLimit" class="compact-select">
+            <option value="64">64 bytes</option>
+            <option value="256" selected>256 bytes</option>
+            <option value="512">512 bytes</option>
+            <option value="1024">1024 bytes</option>
+          </select>
+          <button type="button" class="btn btn-secondary" id="btnBinCopyMeta">Copy Forensic Metadata</button>
+        </div>
+        <div id="binAlerts" aria-live="polite"></div>
         <div class="grid-2">
           <div>
-            <h2>File Signature &amp; Integrity</h2>
-            <pre class="out" id="binMeta">Drop a file to inspect SHA-256, magic bytes, and appended containers...</pre>
+            <h2>File Signature, Entropy &amp; Integrity</h2>
+            <pre class="out" id="binMeta">Drop a file or click "Load Built-In Demo" to inspect SHA-256, magic bytes, file entropy, and embedded containers...</pre>
           </div>
           <div>
-            <h2>First 64 Bytes (Hex + ASCII)</h2>
+            <h2>Hex + ASCII Header Dump</h2>
             <pre class="out" id="binHex"></pre>
           </div>
+        </div>
+        <div class="mt-12">
+          <h2>Extracted Printable ASCII Strings (6+ chars, first 60 hits)</h2>
+          <pre class="out out-compact" id="binStrings">No file loaded yet.</pre>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: ENTROPY, HASH, CHMOD & CIDR -->
-    <section class="panel" id="tab-entropy">
+    <!-- TAB 05: ENTROPY, HASH, CHMOD & CIDR -->
+    <section class="panel" id="tab-entropy" role="tabpanel" aria-labelledby="nav-entropy">
       <div class="grid-2">
         <div class="card">
-          <h2>Shannon Entropy &amp; Hash Identifier</h2>
-          <label class="field-label" for="entInput">Paste Secret Token or Password Hash</label>
-          <input type="text" id="entInput" placeholder="mRd9!xK4qZ8vL2pW7#nB5tY1cF6jH0sG3aE">
+          <h2>Unicode-Safe Shannon Entropy &amp; Hash Identifier</h2>
+          <label class="field-label" for="entInput">Paste Secret Token, DNS Subdomain, or Password Hash</label>
+          <input type="text" id="entInput" spellcheck="false" placeholder="mRd9!xK4qZ8vL2pW7#nB5tY1cF6jH0sG3aE">
           <div class="btn-row">
-            <button class="btn" id="btnEntCalc">Analyze</button>
-            <button class="btn btn-secondary" id="btnEntSample">Load Ch. 2 Key</button>
+            <button type="button" class="btn" id="btnEntCalc">Analyze</button>
+            <button type="button" class="btn btn-secondary" id="btnEntSample">Ch. 2 Secret Key</button>
+            <button type="button" class="btn btn-secondary" id="btnEntSampleDns">Book 3 DNS Label</button>
+            <button type="button" class="btn btn-secondary" id="btnEntCopy">Copy</button>
           </div>
           <pre class="out" id="entOutput"></pre>
         </div>
 
         <div class="card">
-          <h2>IPv4 CIDR Lab Subnet Calculator</h2>
-          <label class="field-label" for="cidrInput">IPv4 / Prefix</label>
-          <input type="text" id="cidrInput" value="10.10.20.0/24">
+          <h2>IPv4 CIDR &amp; RFC Scope Calculator</h2>
+          <label class="field-label" for="cidrInput">IPv4 / Prefix (RFC 1918 &amp; RFC 5737 Aware)</label>
+          <input type="text" id="cidrInput" value="10.10.20.0/24" spellcheck="false">
           <div class="btn-row">
-            <button class="btn" id="btnCidrCalc">Calculate Subnet</button>
+            <button type="button" class="btn" id="btnCidrCalc">Calculate Subnet</button>
+            <button type="button" class="btn btn-secondary" id="btnCidrRfc5737">TEST-NET-2 (.100.0/24)</button>
+            <button type="button" class="btn btn-secondary" id="btnCidrCopy">Copy</button>
           </div>
           <pre class="out" id="cidrOutput"></pre>
         </div>
       </div>
 
       <div class="card">
-        <h2>Interactive Linux <code>chmod</code> Permission Calculator</h2>
-        <div class="chmod-grid">
+        <div class="card-head-row">
+          <h2>Interactive Linux <code>chmod</code> Calculator (With SUID / SGID / Sticky)</h2>
+          <div class="octal-sync-wrap">
+            <label class="inline-select-label" for="chmodOctalInput">Direct Octal:</label>
+            <input type="text" id="chmodOctalInput" class="compact-input" value="0600" maxlength="4" spellcheck="false" aria-label="Direct 3 or 4 digit octal chmod value">
+          </div>
+        </div>
+        <div class="chmod-grid chmod-grid-4">
+          <div class="chmod-col">
+            <h4>Special Bits</h4>
+            <label><input type="checkbox" class="cm-bit" data-role="s" value="4"> SUID (4)</label>
+            <label><input type="checkbox" class="cm-bit" data-role="s" value="2"> SGID (2)</label>
+            <label><input type="checkbox" class="cm-bit" data-role="s" value="1"> Sticky (1)</label>
+          </div>
           <div class="chmod-col">
             <h4>Owner (u)</h4>
             <label><input type="checkbox" class="cm-bit" data-role="u" value="4" checked> Read (4)</label>
@@ -211,76 +291,160 @@
       </div>
     </section>
 
-    <!-- TAB 6: LOG TRIAGE -->
-    <section class="panel" id="tab-logs">
+    <!-- TAB 06: LOG BURST & JSONL SOC TRIAGE -->
+    <section class="panel" id="tab-logs" role="tabpanel" aria-labelledby="nav-logs">
       <div class="card">
-        <label class="field-label" for="logInput">Paste Linux auth.log or Nginx access.log Lines</label>
-        <textarea id="logInput" placeholder="Paste SSH Failed/Accepted lines or HTTP access logs..."></textarea>
+        <label class="field-label" for="logInput">Paste Linux auth.log, Nginx access.log, OR Book 3 JSONL (shift_311_queue / dc01_security_kerberos)</label>
+        <textarea id="logInput" spellcheck="false" placeholder="Paste SSH Failed/Accepted lines, HTTP access logs, or newline-delimited SOC JSONL events..."></textarea>
         <div class="btn-row">
-          <button class="btn" id="btnLogAnalyze">Run Burst Triage</button>
-          <button class="btn btn-secondary" id="btnLogSample">Load Ch. 7 SSH Sample</button>
+          <button type="button" class="btn" id="btnLogAnalyze">Run Triage Engine</button>
+          <button type="button" class="btn btn-secondary" id="btnLogSample">Sample: Book 2 SSH Burst</button>
+          <button type="button" class="btn btn-secondary" id="btnLogSampleHttp">Sample: Book 3 HTTP Recon</button>
+          <button type="button" class="btn btn-secondary" id="btnLogSampleJsonl">Sample: SHIFT-311 JSONL</button>
+          <button type="button" class="btn btn-secondary" id="btnLogClear">Clear</button>
         </div>
       </div>
-      <div id="logAlerts"></div>
+      <div id="logAlerts" aria-live="polite"></div>
       <div class="card">
-        <h2>Top Source IP Activity</h2>
+        <h2>Activity Breakdown &amp; Pre-Triage Summary</h2>
         <div id="logBars"></div>
-        <pre class="out" id="logSummary" style="margin-top:10px;"></pre>
+        <pre class="out mt-10" id="logSummary"></pre>
       </div>
     </section>
 
-    <!-- TAB 7: AWS IAM POLICY LINTER -->
-    <section class="panel" id="tab-iam">
+    <!-- TAB 07: AWS IAM POLICY LINTER -->
+    <section class="panel" id="tab-iam" role="tabpanel" aria-labelledby="nav-iam">
       <div class="card">
-        <label class="field-label" for="iamInput">Paste AWS IAM Policy JSON</label>
-        <textarea id="iamInput" style="min-height:165px;" placeholder='{"Version":"2012-10-17","Statement":[...]}'></textarea>
+        <label class="field-label" for="iamInput">Paste AWS IAM Identity or Resource Policy JSON</label>
+        <textarea id="iamInput" class="ta-tall" spellcheck="false" placeholder='{"Version":"2012-10-17","Statement":[...]}'></textarea>
         <div class="btn-row">
-          <button class="btn" id="btnIamLint">Audit IAM Policy</button>
-          <button class="btn btn-secondary" id="btnIamBad">Load Vulnerable Sample</button>
-          <button class="btn btn-secondary" id="btnIamGood">Load Hardened Sample</button>
+          <button type="button" class="btn" id="btnIamLint">Audit IAM Policy</button>
+          <button type="button" class="btn btn-secondary" id="btnIamFormat">Pretty-Print JSON</button>
+          <button type="button" class="btn btn-secondary" id="btnIamBad">Sample: Vulnerable + NotAction</button>
+          <button type="button" class="btn btn-secondary" id="btnIamGood">Sample: Hardened Scoped S3</button>
+          <button type="button" class="btn btn-secondary" id="btnIamClear">Clear</button>
         </div>
       </div>
-      <div id="iamFindings"></div>
+      <div id="iamSummary" aria-live="polite"></div>
+      <div id="iamFindings" aria-live="polite"></div>
     </section>
 
-    <!-- TAB 8: NOTES.MD GENERATOR & CTF FLAG VERIFIER -->
-    <section class="panel" id="tab-flags">
+    <!-- TAB 08: REPORTS & TRILOGY 24-FLAG VERIFIER -->
+    <section class="panel" id="tab-flags" role="tabpanel" aria-labelledby="nav-flags">
       <div class="card">
-        <h2>Offline CTF Flag Verifier (Book #2 — All 13 Flags)</h2>
-        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-          Verify your solved flags using local SHA-256 hashing. Zero plaintext flags are stored in this app, and progress is saved locally in your browser.
-        </p>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="flagInput" placeholder="FLAG{...}">
-          <button class="btn" id="btnFlagCheck" style="white-space:nowrap;">Verify Flag</button>
-          <button class="btn btn-secondary" id="btnFlagReset" style="white-space:nowrap;">Reset Progress</button>
+        <div class="card-head-row">
+          <h2>Offline Trilogy Flag Verifier (24 Flags: Book 2 + Book 3)</h2>
+          <span class="progress-badge" id="flagScoreBadge">0 / 24 Solved</span>
         </div>
-        <div id="flagFeedback" style="margin-top:10px;"></div>
+        <p class="muted-note">
+          Verify your solved flags locally via SHA-256 hashing. Zero plaintext flags are stored in this application; progress is saved exclusively in your browser's localStorage.
+        </p>
+        <progress class="bar-meter progress-main" id="flagProgressBar" value="0" max="24" aria-label="Overall flag completion progress"></progress>
+        <div class="filter-row" role="group" aria-label="Filter flags by book">
+          <button type="button" class="filter-pill active" data-book-filter="all">All Trilogy (24)</button>
+          <button type="button" class="filter-pill" data-book-filter="book2">Book 2: Python (13)</button>
+          <button type="button" class="filter-pill" data-book-filter="book3">Book 3: SOC &amp; IR (11)</button>
+        </div>
+        <div class="flag-input-row">
+          <input type="text" id="flagInput" spellcheck="false" placeholder="FLAG{MRD_...}" aria-label="Enter flag to verify">
+          <button type="button" class="btn nowrap" id="btnFlagCheck">Verify Flag</button>
+          <button type="button" class="btn btn-secondary nowrap" id="btnFlagExport">Export Progress</button>
+          <button type="button" class="btn btn-secondary nowrap" id="btnFlagImport">Import</button>
+          <input type="file" id="flagImportFile" accept=".json,application/json" class="sr-only">
+          <button type="button" class="btn btn-danger-outline nowrap" id="btnFlagReset">Reset</button>
+        </div>
+        <div id="flagFeedback" class="mt-10" aria-live="polite"></div>
         <div class="flag-progress" id="flagGrid"></div>
       </div>
 
       <div class="card">
-        <h2>Structured <code>notes.md</code> Engagement Generator</h2>
-        <div class="grid-2" style="margin-bottom:10px;">
+        <h2>Structured Engagement &amp; Incident Report Generator</h2>
+        <div class="grid-3 mb-10">
           <div>
-            <label class="field-label" for="noteHost">Target Hostname / IP</label>
-            <input type="text" id="noteHost" value="web01.meridian.internal (10.10.20.10)">
+            <label class="field-label" for="noteTemplate">Report Template</label>
+            <select id="noteTemplate">
+              <option value="picerl">Book 3: SANS PICERL Incident Report</option>
+              <option value="bluf">Book 3: 4-Line Escalation &amp; Executive BLUF</option>
+              <option value="ctf">Book 1 &amp; 2: Structured CTF notes.md</option>
+            </select>
           </div>
           <div>
-            <label class="field-label" for="noteScope">Authorized Scope</label>
-            <input type="text" id="noteScope" value="10.10.20.0/24 (Isolated Local Lab)">
+            <label class="field-label" for="noteHost">Incident ID / Target Host</label>
+            <input type="text" id="noteHost" value="INC-2027-0118-MRD | win-fin02.meridian.internal (10.10.20.35)">
+          </div>
+          <div>
+            <label class="field-label" for="noteScope">Authorized Scope / Lead</label>
+            <input type="text" id="noteScope" value="10.10.20.0/24 | Lead: nokafor (Tier-2 SOC)">
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn" id="btnNoteGen">Generate Markdown</button>
-          <button class="btn btn-secondary" id="btnNoteCopy">Copy notes.md</button>
-          <button class="btn btn-secondary" id="btnNoteDownload">Download notes.md</button>
+          <button type="button" class="btn" id="btnNoteGen">Generate Markdown</button>
+          <button type="button" class="btn btn-secondary" id="btnNoteCopy">Copy Markdown</button>
+          <button type="button" class="btn btn-secondary" id="btnNoteDownload">Download .md</button>
         </div>
         <pre class="out" id="noteOutput"></pre>
       </div>
     </section>
+
+    <!-- TAB 09: BOOK 3 SOC & AI-ERA FORENSICS LAB -->
+    <section class="panel" id="tab-soc" role="tabpanel" aria-labelledby="nav-soc">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Sysmon EventId 10 LSASS GrantedAccess Bitmask Decoder</h2>
+          <label class="field-label" for="maskInput">Windows Process Access Mask (Hex)</label>
+          <input type="text" id="maskInput" value="0x1010" spellcheck="false" placeholder="0x1010 or 0x1400">
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnMaskDecode">Decode Bitmask</button>
+            <button type="button" class="btn btn-secondary" id="btnMask1010">0x1010 (Suspected Dump)</button>
+            <button type="button" class="btn btn-secondary" id="btnMask1400">0x1400 (MsMpEng AV)</button>
+          </div>
+          <pre class="out" id="maskOutput"></pre>
+        </div>
+
+        <div class="card">
+          <h2>Unix Epoch &harr; ISO-8601 UTC Converter (auditd &amp; Zeek)</h2>
+          <label class="field-label" for="epochInput">Unix Epoch (Seconds/Float) or ISO-8601 UTC</label>
+          <input type="text" id="epochInput" value="1800011105.412" spellcheck="false" placeholder="1800011105.412 or 2027-01-15T11:05:05Z">
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnEpochConvert">Convert</button>
+            <button type="button" class="btn btn-secondary" id="btnEpochNow">Current UTC Now</button>
+            <button type="button" class="btn btn-secondary" id="btnEpochZeek">Book 3 Zeek Sample</button>
+          </div>
+          <pre class="out" id="epochOutput"></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Zeek Per-Tuple C2 Beacon Jitter Calculator (CV = s / x&#772;)</h2>
+        <label class="field-label" for="cvInput">Paste Zeek conn.log JSONL Lines OR Raw Epoch Timestamps (One Per Line)</label>
+        <textarea id="cvInput" spellcheck="false" placeholder='{"ts":1800122400.0,"id.orig_h":"10.10.20.30","id.resp_h":"198.51.100.44","id.resp_p":443,"orig_bytes":240}'></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnCvCalc">Calculate Beacon CV</button>
+          <button type="button" class="btn btn-secondary" id="btnCvSample">Load Book 3 TICKET-308 Sample (C2 vs. Benign)</button>
+          <button type="button" class="btn btn-secondary" id="btnCvCopy">Copy Result</button>
+        </div>
+        <div id="cvAlerts" aria-live="polite"></div>
+        <pre class="out" id="cvOutput"></pre>
+      </div>
+
+      <div class="card">
+        <h2>AI SOC Copilot Prompt-Injection &amp; Stealth Unicode X-Ray (TICKET-310)</h2>
+        <label class="field-label" for="aiInput">Paste Untrusted Ticket Body or AI Copilot Prompt</label>
+        <textarea id="aiInput" spellcheck="false" placeholder="Paste untrusted text to inspect for Plane-14 Unicode Tags, BiDi overrides, external Markdown sinks, and Bearer tokens..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnAiScan">Run AI Threat X-Ray</button>
+          <button type="button" class="btn btn-secondary" id="btnAiSample">Load Book 3 TICKET-310 Poisoned Ticket</button>
+          <button type="button" class="btn btn-secondary" id="btnAiSanitizeCopy">Copy Sanitized Working Copy</button>
+        </div>
+        <div id="aiAlerts" aria-live="polite"></div>
+        <pre class="out" id="aiOutput"></pre>
+      </div>
+    </section>
   </main>
 </div>
+
+<!-- Accessible Toast Notification -->
+<div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
 </body>

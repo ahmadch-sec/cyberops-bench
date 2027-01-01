@@ -1,0 +1,21 @@
+{
+  "name": "CyberOps Bench \u2014 Offline SOC & CTF Workbench",
+  "short_name": "CyberOps Bench",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07191C",
+  "theme_color": "#062C30",
+  "description": "100% offline, zero-telemetry SOC, Incident Response & CTF security workbench.",
+  "icons": [
+    {
+      "src": "icon48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "icon128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
